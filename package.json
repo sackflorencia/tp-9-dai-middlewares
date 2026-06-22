@@ -1,0 +1,21 @@
+{
+  "name": "tp-9-dai-middlewares",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/sackflorencia/tp-9-dai-middlewares#readme",
+  "bugs": {
+    "url": "https://github.com/sackflorencia/tp-9-dai-middlewares/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sackflorencia/tp-9-dai-middlewares.git"
+  },
+  "license": "ISC",
+  "author": "sackflorencia",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node index.js"
+  }
+}
