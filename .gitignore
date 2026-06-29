@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+jspm_packages/
+
+# Environment variables & secrets
+.env*
+
+# Logs & Debug
+logs
+*.log
+npm-debug.log*
+
+# Build/Coverage
+coverage/
+dist/
+build/
+*.tsbuildinfo
+
+# IDEs
+.vscode/
+.idea/

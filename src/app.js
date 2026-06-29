@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
-import AuthRouter from "./controllers/authController.js"
-import UserRouter from "./controllers/userController.js"
-import PostRouter from "./controllers/postController.js"
+import AuthRouter from "./controllers/authRouter.js"
+import UserRouter from "./controllers/userRouter.js"
+import PostRouter from "./controllers/postRouter.js"
 
 
 const app = express();
