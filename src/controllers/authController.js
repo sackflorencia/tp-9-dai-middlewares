@@ -1,11 +1,9 @@
 import AuthService from "../services/authService.js";
 
 class AuthController {
-
     constructor() {
         this.authService = new AuthService();
     }
-
     async login(req, res) {
 
         try {

@@ -1,8 +1,9 @@
-import { Router } from 'express';
-import UserService from './../services/userService.js';
+import { Router } from "express";
+import UserController from "../controllers/userController.js";
+import authMiddleware from "../middlewares/authMiddleware.js";
 
 const router = Router();
-const svc = new UserService();
+const userController = new UserController();
 
 router.get(
     "/perfil",
