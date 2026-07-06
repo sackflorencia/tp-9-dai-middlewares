@@ -1,7 +1,11 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
+import DBConfig from "../config/db.js";
+import pkg from "pg";
 
+const { Client } = pkg;
 class AuthService {
+
 
     async login(email, password) {
 
@@ -80,17 +84,84 @@ class AuthService {
     }
 
     async getUserByEmail(email) {
-        // SELECT * FROM usuarios WHERE email = $1
+
+        const client = new Client(DBConfig);
+
+        try {
+            await client.connect();
+
+            const sql = `
+            SELECT *
+            FROM usuarios
+            WHERE email = $1
+        `;
+
+            const result = await client.query(sql, [email]);
+
+            await client.end();
+
+            return result.rows[0];
+        } catch (error) {
+            await client.end();
+            throw error;
+        }
     }
 
     async getUserByUsername(nombre_usuario) {
-        // SELECT * FROM usuarios WHERE nombre_usuario = $1
+
+        const client = new Client(DBConfig);
+
+        try {
+            await client.connect();
+
+            const sql = `
+            SELECT *
+            FROM usuarios
+            WHERE nombre_usuario = $1
+        `;
+
+            const result = await client.query(sql, [nombre_usuario]);
+
+            await client.end();
+
+            return result.rows[0];
+        } catch (error) {
+            await client.end();
+            throw error;
+        }
     }
 
     async createUser(usuario) {
-        // INSERT INTO usuarios ...
-    }
 
+        const client = new Client(DBConfig);
+
+        try {
+            await client.connect();
+
+            const sql = `
+            INSERT INTO usuarios
+            (nombre_usuario, nombre_completo, email, password)
+            VALUES ($1, $2, $3, $4)
+            RETURNING *
+        `;
+
+            const values = [
+                usuario.nombre_usuario,
+                usuario.nombre_completo,
+                usuario.email,
+                usuario.password
+            ];
+
+            const result = await client.query(sql, values);
+
+            await client.end();
+
+            return result.rows[0];
+        } catch (error) {
+            await client.end();
+            throw error;
+        }
+    }
 }
 
 export default AuthService;

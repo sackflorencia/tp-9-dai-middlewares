@@ -4,7 +4,7 @@ class AuthController {
     constructor() {
         this.authService = new AuthService();
     }
-    async login(req, res) {
+     login =async (req, res) => {
 
         try {
 
@@ -26,7 +26,7 @@ class AuthController {
 
     }
 
-    async register(req, res) {
+     register = async (req, res) => {
 
         try {
 
