@@ -14,6 +14,7 @@ El objetivo es reemplazar los datos simulados utilizados previamente en el front
 - Express
 - DBeaver
 - PostgreSQL
+- Postman
 - pg
 - JSON Web Token (JWT)
 - bcrypt
